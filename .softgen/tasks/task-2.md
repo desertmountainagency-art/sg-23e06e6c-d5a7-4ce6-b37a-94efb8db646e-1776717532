@@ -1,11 +1,13 @@
 ---
 title: Onboarding Flow - Define Future Self
-status: todo
+status: done
 priority: high
 type: feature
-tags: [onboarding, setup]
+tags:
+- onboarding
+- setup
 created_by: agent
-created_at: 2026-04-20T19:22:26Z
+created_at: 2026-04-20 19:22:26+00:00
 position: 2
 ---
 
@@ -13,11 +15,11 @@ position: 2
 First-time user experience to help define their future self persona. Gather aspirations, goals, values, and challenges to personalize the AI mentor.
 
 ## Checklist
-- [ ] Multi-step onboarding form (3-4 screens)
-- [ ] Questions about goals, aspirations, challenges
-- [ ] Timeline selection (1 year, 5 years, 10 years ahead)
-- [ ] Personality traits of future self
-- [ ] Summary/preview of created mentor persona
+- [x] Multi-step onboarding form (3-4 screens)
+- [x] Questions about goals, aspirations, challenges
+- [x] Timeline selection (1 year, 5 years, 10 years ahead)
+- [x] Personality traits of future self
+- [x] Summary/preview of created mentor persona
 
 ## Acceptance
 - New users can complete onboarding in under 3 minutes
