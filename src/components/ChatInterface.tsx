@@ -5,6 +5,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Sparkles, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { journalService } from "@/services/journalService";
+import { authService } from "@/services/authService";
 
 interface Message {
   id: string;
@@ -83,6 +84,12 @@ export function ChatInterface() {
 
   const saveToJournal = async (message: string) => {
     try {
+      const session = await authService.getCurrentSession();
+      if (!session) {
+        alert("Please sign in to save to journal");
+        return;
+      }
+      
       await journalService.saveInsightFromChat(message, ["chat-insight"]);
       alert("Saved to journal!");
     } catch (error) {

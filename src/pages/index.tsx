@@ -2,21 +2,31 @@ import { useState, useEffect } from "react";
 import { ChatInterface } from "@/components/ChatInterface";
 import { OnboardingFlow } from "@/components/OnboardingFlow";
 import { SEO } from "@/components/SEO";
+import { authService } from "@/services/authService";
 
 export default function Home() {
   const [showOnboarding, setShowOnboarding] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    const hasCompleted = localStorage.getItem("onboarding_completed");
-    setShowOnboarding(!hasCompleted);
-    setIsLoading(false);
+    checkAuth();
   }, []);
+
+  const checkAuth = async () => {
+    const session = await authService.getCurrentSession();
+    const hasCompleted = localStorage.getItem("onboarding_completed");
+    
+    setIsAuthenticated(!!session);
+    setShowOnboarding(!hasCompleted || !session);
+    setIsLoading(false);
+  };
 
   const handleOnboardingComplete = (data: any) => {
     localStorage.setItem("onboarding_data", JSON.stringify(data));
     localStorage.setItem("onboarding_completed", "true");
     setShowOnboarding(false);
+    setIsAuthenticated(true);
   };
 
   if (isLoading) {

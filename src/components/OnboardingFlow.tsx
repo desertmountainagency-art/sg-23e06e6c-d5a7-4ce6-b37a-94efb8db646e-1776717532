@@ -6,9 +6,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ArrowLeft, Sparkles, Target, Heart, Calendar, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Sparkles, Target, Heart, Calendar, CheckCircle2, Shield } from "lucide-react";
+import { authService } from "@/services/authService";
 
 type OnboardingData = {
+  email: string;
+  password: string;
   name: string;
   goals: string;
   aspirations: string;
@@ -28,8 +31,10 @@ interface OnboardingFlowProps {
 }
 
 export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(0);
   const [data, setData] = useState<OnboardingData>({
+    email: "",
+    password: "",
     name: "",
     goals: "",
     aspirations: "",
@@ -37,9 +42,14 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     timeline: "5",
     traits: []
   });
+  const [authError, setAuthError] = useState("");
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   const updateData = (field: keyof OnboardingData, value: any) => {
     setData(prev => ({ ...prev, [field]: value }));
+    if (field === "email" || field === "password") {
+      setAuthError("");
+    }
   };
 
   const toggleTrait = (trait: string) => {
@@ -51,12 +61,30 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     }));
   };
 
+  const handleAuth = async () => {
+    setAuthError("");
+    setIsAuthenticating(true);
+
+    const { user, error } = await authService.signUp(data.email, data.password);
+
+    setIsAuthenticating(false);
+
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+
+    if (user) {
+      setStep(1);
+    }
+  };
+
   const handleNext = () => {
-    if (step < 4) setStep(step + 1);
+    if (step < 5) setStep(step + 1);
   };
 
   const handleBack = () => {
-    if (step > 1) setStep(step - 1);
+    if (step > 0) setStep(step - 1);
   };
 
   const handleComplete = () => {
@@ -65,6 +93,8 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
 
   const isStepValid = () => {
     switch (step) {
+      case 0:
+        return data.email.includes("@") && data.password.length >= 6;
       case 1:
         return data.name.trim().length > 0;
       case 2:
@@ -82,9 +112,9 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
     <div className="min-h-screen bg-background flex items-center justify-center p-8">
       <Card className="w-full max-w-3xl glass-effect ambient-shadow">
         <CardContent className="p-12">
-          {/* Progress indicator - Ghost styling */}
+          {/* Progress indicator */}
           <div className="flex gap-3 mb-12">
-            {[1, 2, 3, 4].map((num) => (
+            {[0, 1, 2, 3, 4].map((num) => (
               <div
                 key={num}
                 className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
@@ -93,6 +123,64 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
               />
             ))}
           </div>
+
+          {/* Step 0: Authentication */}
+          {step === 0 && (
+            <div className="space-y-8 fade-in-up">
+              <div className="text-center space-y-4 mb-12">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary to-tertiary mb-6 ambient-shadow">
+                  <Shield className="w-10 h-10 text-background" />
+                </div>
+                <h1 className="text-5xl md:text-6xl font-serif text-primary leading-tight">
+                  Create Your Account
+                </h1>
+                <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
+                  Your personal journey begins here. Create a secure account to save your progress and insights.
+                </p>
+              </div>
+
+              <div className="space-y-6 max-w-md mx-auto">
+                <div>
+                  <Label htmlFor="email" className="text-base text-muted-foreground">
+                    Email
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={data.email}
+                    onChange={(e) => updateData("email", e.target.value)}
+                    placeholder="you@example.com"
+                    className="h-14 text-lg surface-low ghost-border rounded-2xl"
+                    autoFocus
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="password" className="text-base text-muted-foreground">
+                    Password (minimum 6 characters)
+                  </Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={data.password}
+                    onChange={(e) => updateData("password", e.target.value)}
+                    placeholder="••••••••"
+                    className="h-14 text-lg surface-low ghost-border rounded-2xl"
+                  />
+                </div>
+
+                {authError && (
+                  <div className="p-4 rounded-2xl surface-high border border-red-500/20 text-red-500 text-sm">
+                    {authError}
+                  </div>
+                )}
+
+                <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                  By creating an account, you agree to save your personal development journey securely with us.
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Step 1: Welcome & Name */}
           {step === 1 && (
@@ -309,19 +397,28 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
             </div>
           )}
 
-          {/* Navigation - No borders, asymmetric */}
+          {/* Navigation */}
           <div className="flex justify-between mt-12 pt-8">
             <Button
               variant="ghost"
               onClick={handleBack}
-              disabled={step === 1}
+              disabled={step === 0}
               className="gap-2 rounded-full px-6"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
             </Button>
 
-            {step < 4 ? (
+            {step === 0 ? (
+              <Button
+                onClick={handleAuth}
+                disabled={!isStepValid() || isAuthenticating}
+                className="gap-2 rounded-full px-8 bg-gradient-to-r from-primary to-primary-container hover:opacity-90 ambient-shadow"
+              >
+                {isAuthenticating ? "Creating Account..." : "Create Account"}
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            ) : step < 4 ? (
               <Button
                 onClick={handleNext}
                 disabled={!isStepValid()}
