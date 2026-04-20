@@ -2,8 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Sparkles } from "lucide-react";
+import { Send, Sparkles, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { journalService } from "@/services/journalService";
 
 interface Message {
   id: string;
@@ -77,6 +78,16 @@ export function ChatInterface() {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
+    }
+  };
+
+  const saveToJournal = async (message: string) => {
+    try {
+      await journalService.saveInsightFromChat(message, ["chat-insight"]);
+      alert("Saved to journal!");
+    } catch (error) {
+      console.error("Failed to save to journal:", error);
+      alert("Failed to save to journal");
     }
   };
 
