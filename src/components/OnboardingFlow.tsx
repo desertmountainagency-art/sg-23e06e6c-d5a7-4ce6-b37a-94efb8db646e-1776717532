@@ -79,16 +79,16 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
-      <Card className="w-full max-w-2xl shadow-lg border-primary/10">
-        <CardContent className="p-8">
-          {/* Progress indicator */}
-          <div className="flex gap-2 mb-8">
+    <div className="min-h-screen bg-background flex items-center justify-center p-8">
+      <Card className="w-full max-w-3xl glass-effect ambient-shadow">
+        <CardContent className="p-12">
+          {/* Progress indicator - Ghost styling */}
+          <div className="flex gap-3 mb-12">
             {[1, 2, 3, 4].map((num) => (
               <div
                 key={num}
-                className={`h-1 flex-1 rounded-full transition-colors ${
-                  num <= step ? "bg-primary" : "bg-muted"
+                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
+                  num <= step ? "bg-primary" : "bg-surface-high"
                 }`}
               />
             ))}
@@ -96,67 +96,73 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
 
           {/* Step 1: Welcome & Name */}
           {step === 1 && (
-            <div className="space-y-6 animate-in fade-in duration-500">
-              <div className="text-center space-y-3 mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-                  <Sparkles className="w-8 h-8 text-primary" />
+            <div className="space-y-8 fade-in-up">
+              <div className="text-center space-y-4 mb-12">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary to-tertiary mb-6 ambient-shadow">
+                  <Sparkles className="w-10 h-10 text-background" />
                 </div>
-                <h1 className="text-4xl font-serif text-primary">Welcome to Your Journey</h1>
-                <p className="text-muted-foreground text-lg max-w-md mx-auto">
+                <h1 className="text-5xl md:text-6xl font-serif text-primary leading-tight">
+                  Welcome to Your Journey
+                </h1>
+                <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
                   Let's create your future self mentor — a guide who has already walked the path you're on.
                 </p>
               </div>
 
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="name" className="text-base">What should your future self call you?</Label>
-                  <Input
-                    id="name"
-                    value={data.name}
-                    onChange={(e) => updateData("name", e.target.value)}
-                    placeholder="Your name"
-                    className="mt-2 h-12 text-lg"
-                    autoFocus
-                  />
-                </div>
+              <div className="space-y-4 max-w-md mx-auto">
+                <Label htmlFor="name" className="text-base text-muted-foreground">
+                  What should your future self call you?
+                </Label>
+                <Input
+                  id="name"
+                  value={data.name}
+                  onChange={(e) => updateData("name", e.target.value)}
+                  placeholder="Your name"
+                  className="h-14 text-lg surface-low ghost-border rounded-2xl"
+                  autoFocus
+                />
               </div>
             </div>
           )}
 
           {/* Step 2: Goals & Aspirations */}
           {step === 2 && (
-            <div className="space-y-6 animate-in fade-in duration-500">
-              <div className="space-y-2 mb-6">
-                <div className="inline-flex items-center gap-2 text-primary mb-2">
-                  <Target className="w-6 h-6" />
-                  <h2 className="text-2xl font-serif">Your Vision</h2>
+            <div className="space-y-8 fade-in-up">
+              <div className="space-y-3 mb-8">
+                <div className="inline-flex items-center gap-3 text-primary mb-2">
+                  <Target className="w-7 h-7" />
+                  <h2 className="text-4xl font-serif">Your Vision</h2>
                 </div>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-lg leading-relaxed">
                   Share your dreams and what success means to you.
                 </p>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <div>
-                  <Label htmlFor="goals" className="text-base">What are your primary goals?</Label>
+                  <Label htmlFor="goals" className="text-base text-muted-foreground mb-3 block">
+                    What are your primary goals?
+                  </Label>
                   <Textarea
                     id="goals"
                     value={data.goals}
                     onChange={(e) => updateData("goals", e.target.value)}
                     placeholder="Career growth, personal relationships, health, creative projects..."
-                    className="mt-2 min-h-32 resize-none"
+                    className="min-h-36 resize-none surface-low ghost-border rounded-2xl"
                     autoFocus
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="aspirations" className="text-base">What does your ideal life look like?</Label>
+                  <Label htmlFor="aspirations" className="text-base text-muted-foreground mb-3 block">
+                    What does your ideal life look like?
+                  </Label>
                   <Textarea
                     id="aspirations"
                     value={data.aspirations}
                     onChange={(e) => updateData("aspirations", e.target.value)}
                     placeholder="Describe how you want to live, who you want to become..."
-                    className="mt-2 min-h-32 resize-none"
+                    className="min-h-36 resize-none surface-low ghost-border rounded-2xl"
                   />
                 </div>
               </div>
@@ -165,25 +171,25 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
 
           {/* Step 3: Timeline, Challenges & Traits */}
           {step === 3 && (
-            <div className="space-y-6 animate-in fade-in duration-500">
-              <div className="space-y-2 mb-6">
-                <div className="inline-flex items-center gap-2 text-primary mb-2">
-                  <Heart className="w-6 h-6" />
-                  <h2 className="text-2xl font-serif">Shape Your Mentor</h2>
+            <div className="space-y-8 fade-in-up">
+              <div className="space-y-3 mb-8">
+                <div className="inline-flex items-center gap-3 text-secondary mb-2">
+                  <Heart className="w-7 h-7" />
+                  <h2 className="text-4xl font-serif text-primary">Shape Your Mentor</h2>
                 </div>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-lg leading-relaxed">
                   Define the wisdom and qualities of your future self.
                 </p>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <div>
-                  <Label className="text-base flex items-center gap-2 mb-3">
+                  <Label className="text-base text-muted-foreground flex items-center gap-3 mb-4">
                     <Calendar className="w-5 h-5" />
                     How far into the future is your mentor?
                   </Label>
                   <RadioGroup value={data.timeline} onValueChange={(val) => updateData("timeline", val)}>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-3 gap-4">
                       {[
                         { value: "1", label: "1 Year", desc: "Near-term goals" },
                         { value: "5", label: "5 Years", desc: "Transformed life" },
@@ -191,14 +197,14 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                       ].map((option) => (
                         <label
                           key={option.value}
-                          className={`flex flex-col p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                          className={`flex flex-col p-6 rounded-2xl cursor-pointer transition-all ${
                             data.timeline === option.value
-                              ? "border-primary bg-primary/5"
-                              : "border-muted hover:border-primary/50"
+                              ? "glass-effect text-primary"
+                              : "surface-high hover:surface-highest"
                           }`}
                         >
                           <RadioGroupItem value={option.value} className="sr-only" />
-                          <span className="font-semibold text-lg">{option.label}</span>
+                          <span className="font-semibold text-xl mb-1">{option.label}</span>
                           <span className="text-sm text-muted-foreground">{option.desc}</span>
                         </label>
                       ))}
@@ -207,27 +213,31 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                 </div>
 
                 <div>
-                  <Label htmlFor="challenges" className="text-base">What challenges are you facing now?</Label>
+                  <Label htmlFor="challenges" className="text-base text-muted-foreground mb-3 block">
+                    What challenges are you facing now?
+                  </Label>
                   <Textarea
                     id="challenges"
                     value={data.challenges}
                     onChange={(e) => updateData("challenges", e.target.value)}
                     placeholder="Obstacles, fears, patterns you want to break..."
-                    className="mt-2 min-h-24 resize-none"
+                    className="min-h-28 resize-none surface-low ghost-border rounded-2xl"
                   />
                 </div>
 
                 <div>
-                  <Label className="text-base">Key traits of your future self (choose at least 3)</Label>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <Label className="text-base text-muted-foreground mb-4 block">
+                    Key traits of your future self (choose at least 3)
+                  </Label>
+                  <div className="flex flex-wrap gap-3">
                     {TRAIT_OPTIONS.map((trait) => (
                       <Badge
                         key={trait}
                         variant={data.traits.includes(trait) ? "default" : "outline"}
-                        className={`cursor-pointer px-4 py-2 text-sm transition-all ${
+                        className={`cursor-pointer px-5 py-2.5 text-sm rounded-full transition-all ${
                           data.traits.includes(trait)
-                            ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                            : "hover:bg-primary/10 hover:border-primary"
+                            ? "bg-secondary text-secondary-foreground hover:opacity-90"
+                            : "surface-high hover:surface-highest ghost-border"
                         }`}
                         onClick={() => toggleTrait(trait)}
                       >
@@ -242,30 +252,36 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
 
           {/* Step 4: Summary */}
           {step === 4 && (
-            <div className="space-y-6 animate-in fade-in duration-500">
-              <div className="text-center space-y-3 mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-accent" />
+            <div className="space-y-8 fade-in-up">
+              <div className="text-center space-y-4 mb-10">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-tertiary to-secondary mb-6 ambient-shadow">
+                  <CheckCircle2 className="w-10 h-10 text-background" />
                 </div>
-                <h2 className="text-3xl font-serif text-primary">Meet Your Future Self</h2>
-                <p className="text-muted-foreground">
+                <h2 className="text-5xl font-serif text-primary leading-tight">
+                  Meet Your Future Self
+                </h2>
+                <p className="text-muted-foreground text-lg">
                   Here's the mentor we've created together.
                 </p>
               </div>
 
-              <div className="space-y-4 bg-muted/30 p-6 rounded-lg">
+              <div className="space-y-6 surface-high p-8 rounded-3xl">
                 <div>
-                  <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-1">Identity</h3>
-                  <p className="text-lg">
-                    <span className="font-semibold">{data.name}</span> from {data.timeline} {data.timeline === "1" ? "year" : "years"} in the future
+                  <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">
+                    Identity
+                  </h3>
+                  <p className="text-lg leading-relaxed">
+                    <span className="font-semibold text-primary">{data.name}</span> from {data.timeline} {data.timeline === "1" ? "year" : "years"} in the future
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-1">Core Qualities</h3>
+                  <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-3">
+                    Core Qualities
+                  </h3>
                   <div className="flex flex-wrap gap-2">
                     {data.traits.map(trait => (
-                      <Badge key={trait} variant="secondary" className="px-3 py-1">
+                      <Badge key={trait} className="px-4 py-2 bg-secondary text-secondary-foreground rounded-full">
                         {trait}
                       </Badge>
                     ))}
@@ -273,29 +289,33 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-1">Journey Completed</h3>
+                  <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">
+                    Journey Completed
+                  </h3>
                   <p className="text-sm leading-relaxed">{data.goals}</p>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-1">Obstacles Overcome</h3>
+                  <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-widest mb-2">
+                    Obstacles Overcome
+                  </h3>
                   <p className="text-sm leading-relaxed">{data.challenges}</p>
                 </div>
               </div>
 
-              <p className="text-center text-muted-foreground text-sm">
+              <p className="text-center text-muted-foreground text-sm leading-relaxed pt-4">
                 Your mentor knows your journey because they've lived it. They're ready to guide you.
               </p>
             </div>
           )}
 
-          {/* Navigation */}
-          <div className="flex justify-between mt-8 pt-6 border-t">
+          {/* Navigation - No borders, asymmetric */}
+          <div className="flex justify-between mt-12 pt-8">
             <Button
-              variant="outline"
+              variant="ghost"
               onClick={handleBack}
               disabled={step === 1}
-              className="gap-2"
+              className="gap-2 rounded-full px-6"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
@@ -305,7 +325,7 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
               <Button
                 onClick={handleNext}
                 disabled={!isStepValid()}
-                className="gap-2 bg-primary hover:bg-primary/90"
+                className="gap-2 rounded-full px-8 bg-gradient-to-r from-primary to-primary-container hover:opacity-90 ambient-shadow"
               >
                 Continue
                 <ArrowRight className="w-4 h-4" />
@@ -313,7 +333,7 @@ export function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
             ) : (
               <Button
                 onClick={handleComplete}
-                className="gap-2 bg-accent hover:bg-accent/90 text-accent-foreground"
+                className="gap-2 rounded-full px-8 bg-gradient-to-r from-tertiary to-secondary hover:opacity-90 ambient-shadow"
               >
                 Start Your Journey
                 <Sparkles className="w-4 h-4" />

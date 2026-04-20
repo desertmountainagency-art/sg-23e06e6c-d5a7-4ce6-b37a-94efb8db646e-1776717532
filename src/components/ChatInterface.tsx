@@ -93,49 +93,50 @@ export function ChatInterface() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent">
-            <Sparkles className="w-5 h-5 text-white" />
+      {/* Glass Header - No solid border */}
+      <header className="glass-effect">
+        <div className="editorial-container py-6 flex items-center gap-4">
+          <div className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-primary to-tertiary ambient-shadow">
+            <Sparkles className="w-6 h-6 text-background" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-foreground">Your Future Self</h1>
+            <h1 className="text-xl font-serif text-primary">Your Future Self</h1>
             <p className="text-sm text-muted-foreground">Here to guide you forward</p>
           </div>
         </div>
       </header>
 
       <ScrollArea ref={scrollAreaRef} className="flex-1">
-        <div className="max-w-4xl mx-auto px-6 py-8 space-y-6">
+        <div className="editorial-container py-12 space-y-8">
           {messages.map((message) => (
             <div
               key={message.id}
               className={cn(
-                "flex gap-4 animate-in fade-in-50 slide-in-from-bottom-2 duration-500",
-                message.role === "user" ? "justify-end" : "justify-start"
+                "fade-in-up",
+                message.role === "user" ? "flex justify-end" : "flex justify-start"
               )}
             >
               {message.role === "mentor" && (
-                <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex-shrink-0 mt-1">
-                  <Sparkles className="w-4 h-4 text-white" />
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-primary to-tertiary flex-shrink-0 mt-2 ambient-shadow">
+                  <Sparkles className="w-5 h-5 text-background" />
                 </div>
               )}
-              <div className="flex flex-col gap-2 max-w-[75%]">
+              <div className={cn(
+                "flex flex-col gap-3 max-w-[70%]",
+                message.role === "user" ? "items-end mr-4" : "items-start ml-4"
+              )}>
                 <div
                   className={cn(
-                    "rounded-2xl px-6 py-4 shadow-sm",
+                    "rounded-3xl px-8 py-6",
                     message.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-card border border-border"
+                      ? "glass-effect text-primary"
+                      : "surface-high"
                   )}
                 >
-                  <p className="text-[15px] leading-relaxed whitespace-pre-wrap">
+                  <p className="text-base leading-loose whitespace-pre-wrap">
                     {message.content}
                   </p>
-                  <p className={cn(
-                    "text-xs mt-2",
-                    message.role === "user" ? "text-primary-foreground/70" : "text-muted-foreground"
-                  )}>
+                  <p className="text-xs mt-3 text-muted-foreground">
                     {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
@@ -144,7 +145,7 @@ export function ChatInterface() {
                     variant="ghost"
                     size="sm"
                     onClick={() => saveToJournal(message.content)}
-                    className="gap-2 text-xs text-muted-foreground hover:text-foreground self-start"
+                    className="gap-2 text-xs text-muted-foreground hover:text-primary self-start -mt-1"
                   >
                     <BookOpen className="h-3 w-3" />
                     Save to Journal
@@ -152,22 +153,22 @@ export function ChatInterface() {
                 )}
               </div>
               {message.role === "user" && (
-                <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted flex-shrink-0 mt-1">
-                  <span className="text-sm font-medium text-foreground">You</span>
+                <div className="flex items-center justify-center w-10 h-10 rounded-full surface-high flex-shrink-0 mt-2">
+                  <span className="text-sm font-medium text-primary">You</span>
                 </div>
               )}
             </div>
           ))}
           {isTyping && (
-            <div className="flex gap-4 animate-in fade-in-50 slide-in-from-bottom-2 duration-300">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex-shrink-0">
-                <Sparkles className="w-4 h-4 text-white" />
+            <div className="flex gap-4 fade-in-up">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-primary to-tertiary flex-shrink-0 ambient-shadow">
+                <Sparkles className="w-5 h-5 text-background" />
               </div>
-              <div className="bg-card border border-border rounded-2xl px-6 py-4 shadow-sm">
-                <div className="flex gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <div className="w-2 h-2 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <div className="w-2 h-2 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "300ms" }} />
+              <div className="surface-high rounded-3xl px-8 py-6">
+                <div className="flex gap-2">
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             </div>
@@ -175,28 +176,29 @@ export function ChatInterface() {
         </div>
       </ScrollArea>
 
-      <div className="border-t border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="max-w-4xl mx-auto px-6 py-4">
-          <div className="flex gap-3">
+      {/* Glass Footer - No solid border */}
+      <div className="glass-effect">
+        <div className="editorial-container py-6">
+          <div className="flex gap-4">
             <Textarea
               ref={textareaRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Share what's on your mind..."
-              className="min-h-[56px] max-h-32 resize-none bg-background"
+              className="min-h-[64px] max-h-32 resize-none surface-low ghost-border rounded-2xl"
               rows={1}
             />
             <Button
               onClick={handleSend}
               disabled={!input.trim() || isTyping}
               size="icon"
-              className="h-14 w-14 flex-shrink-0 rounded-xl bg-primary hover:bg-primary/90"
+              className="h-16 w-16 flex-shrink-0 rounded-full bg-gradient-to-br from-primary to-primary-container hover:opacity-90 ambient-shadow"
             >
-              <Send className="w-5 h-5" />
+              <Send className="w-5 h-5 text-background" />
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground mt-2 text-center">
+          <p className="text-xs text-muted-foreground mt-3 text-center">
             Press Enter to send • Shift + Enter for new line
           </p>
         </div>
