@@ -1,12 +1,14 @@
-import React from 'react'
+import { ChatInterface } from "@/components/ChatInterface";
+import { SEO } from "@/components/SEO";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-foreground">Hello World</h1>
-        <p className="text-lg text-muted-foreground">This is going to be your softgen app, start by describing your project.</p>
-      </div>
-    </main>
-  )
+    <>
+      <SEO
+        title="Future Self Mentor - AI-Powered Personal Development"
+        description="Connect with your future self. An AI mentor that embodies who you aspire to become, offering guidance from lived experience."
+      />
+      <ChatInterface />
+    </>
+  );
 }
