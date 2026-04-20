@@ -1,6 +1,6 @@
----
+<![CDATA[---
 title: Reflection Journal
-status: todo
+status: done
 priority: medium
 type: feature
 tags:
@@ -24,3 +24,4 @@ Space for users to capture insights, reflections, and breakthroughs from convers
 ## Acceptance
 - Users can easily create and find journal entries
 - Writing experience feels focused and interruption-free
+]]></update>

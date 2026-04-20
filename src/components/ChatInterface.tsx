@@ -120,23 +120,36 @@ export function ChatInterface() {
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
               )}
-              <div
-                className={cn(
-                  "max-w-[75%] rounded-2xl px-6 py-4 shadow-sm",
-                  message.role === "user"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card border border-border"
+              <div className="flex flex-col gap-2 max-w-[75%]">
+                <div
+                  className={cn(
+                    "rounded-2xl px-6 py-4 shadow-sm",
+                    message.role === "user"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card border border-border"
+                  )}
+                >
+                  <p className="text-[15px] leading-relaxed whitespace-pre-wrap">
+                    {message.content}
+                  </p>
+                  <p className={cn(
+                    "text-xs mt-2",
+                    message.role === "user" ? "text-primary-foreground/70" : "text-muted-foreground"
+                  )}>
+                    {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  </p>
+                </div>
+                {message.role === "mentor" && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => saveToJournal(message.content)}
+                    className="gap-2 text-xs text-muted-foreground hover:text-foreground self-start"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    Save to Journal
+                  </Button>
                 )}
-              >
-                <p className="text-[15px] leading-relaxed whitespace-pre-wrap">
-                  {message.content}
-                </p>
-                <p className={cn(
-                  "text-xs mt-2",
-                  message.role === "user" ? "text-primary-foreground/70" : "text-muted-foreground"
-                )}>
-                  {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                </p>
               </div>
               {message.role === "user" && (
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted flex-shrink-0 mt-1">
