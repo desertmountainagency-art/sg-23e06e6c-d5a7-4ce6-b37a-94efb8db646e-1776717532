@@ -19,8 +19,8 @@ export const goalService = {
       .select(`
         *,
         milestones(*),
-        recent_progress:goal_progress(*, order: created_at.desc, limit: 5),
-        insights:goal_insights(*, order: created_at.desc, limit: 3)
+        goal_progress(*),
+        goal_insights(*)
       `)
       .order("created_at", { ascending: false });
 
@@ -30,12 +30,24 @@ export const goalService = {
       throw error;
     }
 
-    return (data || []).map(goal => ({
-      ...goal,
-      milestones: Array.isArray(goal.milestones) ? goal.milestones : [],
-      recent_progress: Array.isArray(goal.recent_progress) ? goal.recent_progress : [],
-      insights: Array.isArray(goal.insights) ? goal.insights : []
-    }));
+    return (data || []).map((goal: any) => {
+      const progress = Array.isArray(goal.goal_progress) ? goal.goal_progress : [];
+      const sortedProgress = [...progress].sort((a: any, b: any) => 
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+      
+      const insights = Array.isArray(goal.goal_insights) ? goal.goal_insights : [];
+      const sortedInsights = [...insights].sort((a: any, b: any) => 
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+
+      return {
+        ...goal,
+        milestones: Array.isArray(goal.milestones) ? goal.milestones : [],
+        recent_progress: sortedProgress.slice(0, 5),
+        insights: sortedInsights.slice(0, 3)
+      };
+    });
   },
 
   async getGoalById(id: string): Promise<GoalWithDetails | null> {
@@ -44,8 +56,8 @@ export const goalService = {
       .select(`
         *,
         milestones(*),
-        recent_progress:goal_progress(*),
-        insights:goal_insights(*)
+        goal_progress(*),
+        goal_insights(*)
       `)
       .eq("id", id)
       .single();
@@ -57,12 +69,23 @@ export const goalService = {
     }
 
     if (!data) return null;
+    const goal: any = data;
+
+    const progress = Array.isArray(goal.goal_progress) ? goal.goal_progress : [];
+    const sortedProgress = [...progress].sort((a: any, b: any) => 
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
+    
+    const insights = Array.isArray(goal.goal_insights) ? goal.goal_insights : [];
+    const sortedInsights = [...insights].sort((a: any, b: any) => 
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
 
     return {
-      ...data,
-      milestones: Array.isArray(data.milestones) ? data.milestones : [],
-      recent_progress: Array.isArray(data.recent_progress) ? data.recent_progress : [],
-      insights: Array.isArray(data.insights) ? data.insights : []
+      ...goal,
+      milestones: Array.isArray(goal.milestones) ? goal.milestones : [],
+      recent_progress: sortedProgress,
+      insights: sortedInsights
     };
   },
 
