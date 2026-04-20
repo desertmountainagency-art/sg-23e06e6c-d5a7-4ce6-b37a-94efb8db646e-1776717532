@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,58 +6,76 @@
 
 @layer base {
   :root {
-    --background: 40 40% 97%;
-    --foreground: 243 30% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 243 30% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 243 30% 15%;
-    --primary: 243 75% 35%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 243 30% 15%;
-    --muted: 220 15% 92%;
-    --muted-foreground: 243 20% 45%;
-    --accent: 38 90% 60%;
-    --accent-foreground: 243 30% 15%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 243 75% 35%;
-    --radius: 0.5rem;
-    --chart-1: 243 75% 35%;
-    --chart-2: 38 90% 60%;
-    --chart-3: 173 58% 39%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    /* Deep Midnight Foundation */
+    --background: 240 17% 6%;
+    --foreground: 258 100% 88%;
+    
+    /* Surface Hierarchy - Tonal Layering */
+    --card: 240 15% 10%;
+    --card-foreground: 258 100% 88%;
+    --popover: 240 15% 12%;
+    --popover-foreground: 258 100% 88%;
+    
+    /* Primary - Dusk Purple (spiritual clarity) */
+    --primary: 258 100% 88%;
+    --primary-foreground: 240 17% 6%;
+    --primary-container: 258 80% 75%;
+    
+    /* Secondary - Sage Green (grounding, stability) */
+    --secondary: 94 31% 73%;
+    --secondary-foreground: 240 17% 6%;
+    --secondary-container: 94 31% 65%;
+    
+    /* Tertiary - Warm Amber (energy, focus) */
+    --tertiary: 30 100% 82%;
+    --tertiary-foreground: 240 17% 6%;
+    
+    /* Muted - Surface variants */
+    --muted: 240 15% 15%;
+    --muted-foreground: 258 30% 65%;
+    
+    /* Accent - Using tertiary for aha moments */
+    --accent: 30 100% 82%;
+    --accent-foreground: 240 17% 6%;
+    
+    /* Destructive - Error dim (corrective, not aggressive) */
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 258 100% 88%;
+    
+    /* Ghost Border - 15% opacity outline-variant */
+    --border: 258 30% 30%;
+    --input: 240 15% 15%;
+    --ring: 258 100% 88%;
+    
+    /* Surface containers for layering */
+    --surface-container-low: 240 15% 8%;
+    --surface-container: 240 15% 10%;
+    --surface-container-high: 240 15% 12%;
+    --surface-container-highest: 240 15% 14%;
+    
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 243 30% 8%;
-    --foreground: 40 40% 97%;
-    --card: 243 25% 12%;
-    --card-foreground: 40 40% 97%;
-    --popover: 243 25% 12%;
-    --popover-foreground: 40 40% 97%;
-    --primary: 243 75% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 243 20% 20%;
-    --secondary-foreground: 40 40% 97%;
-    --muted: 243 20% 20%;
-    --muted-foreground: 243 15% 65%;
-    --accent: 38 90% 60%;
-    --accent-foreground: 243 30% 8%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 243 20% 20%;
-    --input: 243 20% 20%;
-    --ring: 243 75% 55%;
-    --chart-1: 243 75% 55%;
-    --chart-2: 38 90% 60%;
-    --chart-3: 173 58% 49%;
-    --chart-4: 43 74% 76%;
-    --chart-5: 27 87% 77%;
+    --background: 240 17% 6%;
+    --foreground: 258 100% 88%;
+    --card: 240 15% 10%;
+    --card-foreground: 258 100% 88%;
+    --popover: 240 15% 12%;
+    --popover-foreground: 258 100% 88%;
+    --primary: 258 100% 88%;
+    --primary-foreground: 240 17% 6%;
+    --secondary: 94 31% 73%;
+    --secondary-foreground: 240 17% 6%;
+    --muted: 240 15% 15%;
+    --muted-foreground: 258 30% 65%;
+    --accent: 30 100% 82%;
+    --accent-foreground: 240 17% 6%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 258 100% 88%;
+    --border: 258 30% 30%;
+    --input: 240 15% 15%;
+    --ring: 258 100% 88%;
   }
 }
 
@@ -65,11 +83,144 @@
   * {
     @apply border-border;
   }
+  
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Micro-animation baseline */
+    transition: background-color 0.3s ease;
   }
+  
+  /* Typography: Wisdom meets Clarity */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-serif text-primary;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Editorial Scaling */
+  h1 {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold;
+  }
+  
+  h2 {
+    @apply text-4xl md:text-5xl font-semibold;
+  }
+  
+  h3 {
+    @apply text-3xl md:text-4xl font-semibold;
+  }
+  
+  p, span, div {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  /* Glass & Gradient Rule - Signature Glow */
+  .glass-effect {
+    background: linear-gradient(135deg, 
+      hsl(var(--primary) / 0.05) 0%, 
+      hsl(var(--secondary) / 0.05) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.15);
+  }
+  
+  /* Ambient Shadow - Soft glow */
+  .ambient-shadow {
+    box-shadow: 
+      0 16px 32px hsl(var(--primary) / 0.1),
+      0 8px 16px hsl(var(--background) / 0.3);
+  }
+  
+  /* Aura Glow - Background decorative */
+  .aura-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.08;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  
+  .aura-primary {
+    background: hsl(var(--primary));
+    animation-delay: 0s;
+  }
+  
+  .aura-secondary {
+    background: hsl(var(--secondary));
+    animation-delay: 2s;
+  }
+  
+  .aura-tertiary {
+    background: hsl(var(--tertiary));
+    animation-delay: 4s;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1) translate(0, 0);
+      opacity: 0.08;
+    }
+    50% {
+      transform: scale(1.1) translate(20px, -20px);
+      opacity: 0.12;
+    }
+  }
+  
+  /* Micro-animations - Rising sensation */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Wide margins - Editorial breathing */
+  .editorial-container {
+    @apply max-w-7xl mx-auto px-8 md:px-16 lg:px-24;
+  }
+  
+  /* No-line sectioning - Background shifts */
+  .section-surface {
+    background: hsl(var(--surface-container-low));
+  }
+  
+  .section-surface-high {
+    background: hsl(var(--surface-container-high));
+  }
+}
+
+@layer utilities {
+  /* Surface hierarchy utilities */
+  .surface-low {
+    background: hsl(var(--surface-container-low));
+  }
+  
+  .surface {
+    background: hsl(var(--surface-container));
+  }
+  
+  .surface-high {
+    background: hsl(var(--surface-container-high));
+  }
+  
+  .surface-highest {
+    background: hsl(var(--surface-container-highest));
+  }
+  
+  /* Ghost border utility */
+  .ghost-border {
+    border: 1px solid hsl(var(--border) / 0.15);
   }
 }
